@@ -848,5 +848,39 @@
   "synopsis": null,
   "actions": 181,
   "complete": true
+ },
+ {
+  "id": "20261118-211753-s1374982577",
+  "started": "2026-11-18T21:17:53-0800",
+  "seed": 1374982577,
+  "class": "Rogue",
+  "difficulty": 3,
+  "strategy": "ladder-d3",
+  "result": "died",
+  "won": false,
+  "reason": "killed by a demon prince",
+  "turns": 5447,
+  "deepest": 2,
+  "volcano": 3,
+  "synopsis": "d3 Rogue, seed 1374982577. DL1 had an altar, an energy ring and a ring of protection; DL1-2 gave two chests. Altar engine at 50 gold/prayer (gold piles 4 squares off, refill in separate calls): leather +9, chest +9 (28,961), store chest +9 and amulet +9 (50k), rings of protection/cleverness/energy/dexterity to +9, then a sunsword +2 -> +14 (sold 579,936, the price cap). Bought the lance, stainless plate + shield (both taken to +9 at the altar: AC 45 at CL6), raise level, regen ring and the full gate kit. V1 under stealth + back-6 time warp: lanced ~70 sleepers (silver/green/bronze/red/platinum dragons, urchins, 9 spirit nagas) from CL6 to CL16 with zero damage, took the V1 chest (307,519), went up the V1 shaft, bought heroism/time warp/stealth/mapping/3 enlightenments, came back, V1 stairs -> V2 (lanced 6 red dragons, CL17; found dry/mkw/lit books) -> V3. On V3 at turn 5,447 I called explore(ignore_monsters=true, until=P) to find a pit; the first stealth (read ~860 turns earlier) lapsed during the walk, sleepers woke, and an invisible demon prince killed me from 92/92 HP in one turn (CL17->16 drain). Never reached V5.",
+  "actions": 568,
+  "complete": true
+ },
+ {
+  "id": "20261118-222248-s1736402185",
+  "started": "2026-11-18T22:22:48-0800",
+  "seed": 1736402185,
+  "class": "Rogue",
+  "difficulty": 4,
+  "strategy": "ladder-d4",
+  "result": "died",
+  "won": false,
+  "reason": "fell through a trap door to HELL",
+  "turns": 13127,
+  "deepest": 2,
+  "volcano": 5,
+  "synopsis": "d4 Rogue (forced by the scoreboard), seed 1736402185. The early game was slow: missiles at INT 12 failed about half the time, and a 2,000-turn lemming farm in town (CL6) left a lemming plague in town and on DL1. Town also spawns a monster every 120 turns, and shops, bank and College refuse entry while any monster is adjacent, so every town visit cost dozens of calls. A DL2 altar ran the engine at 50 gold a prayer: a found chest (+1 to +9, 28,961), a store chest and the amulet to +9 (28,961 + 21,116), a second found chest to +9 (28,961), rings of cleverness, protection and dexterity to +9, an energy ring to +10, and splint +9 with shield +9 (AC 40 with a permanent Protect 3). A sunsword bought at +0 had 2 enchant-weapon scrolls read on it, then about 120 prayers (no gain in the first 42) took it to +13, sold for 579,936. That bought the lance, raise level, 2 stealth, 2 hold, 2 teleport, 2 instant healing, mapping and time warp; 340k was banked. The store had only 2 stealth and 2 hold. V1 under stealth (the time warp went forward): lanced about 25 sleepers, CL8 to CL15. An invisible demon prince plugged the row-13 corridor to the V1 shaft-up, and the rest of V1 was behind doors, so I used Z: V3, V3, V4, V3, then V5 at turn 13,110. V5 matched canned map 3 (cure at 32,8, in the diamond). I lanced a sleeping red dragon at 33,2 on the planned route, then travel_to stepped onto its square, and there was an invisible trap door under it. Died 'to HELL' on V5 at turn 13,127, CL15, without the cure.",
+  "actions": 833,
+  "complete": true
  }
 ]
