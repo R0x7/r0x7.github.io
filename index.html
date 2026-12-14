@@ -152,8 +152,8 @@ h2 { font-family: var(--display); font-weight: 600; font-size: clamp(28px, 3.6vw
       <nav class="nav">
         <a href="#ularn">Ularn</a>
         <a href="#py-ularn">py-ularn</a>
+        <a href="#gaslog">GasLog</a>
         <a href="#garminrace">GarminRace</a>
-        <a href="#whistlesong">WhistleSong</a>
         <a href="#more">More</a>
         <a href="https://github.com/R0x7">GitHub</a>
       </nav>
@@ -216,6 +216,34 @@ h2 { font-family: var(--display); font-weight: 600; font-size: clamp(28px, 3.6vw
       </div>
     </div>
   </section>
+  <section class="feature" id="gaslog">
+    <div class="shots">
+      <div class="term">
+        <div class="term-note">One fill-up, start to finish</div>
+        <div class="term-line"><span class="prompt">1</span>Snap the pump, Trip A and the odometer, in any order</div>
+        <div class="term-line"><span class="prompt">2</span>Gemini reads the numbers; the app checks the pump math, odometer and Trip A</div>
+        <div class="term-line"><span class="prompt">3</span>You confirm, and one tap adds a row to the car's tab in your Google Sheet</div>
+        <div class="term-note">Columns written to the sheet</div>
+        <div class="tool-grid"><span>A date</span><span>B odometer</span><span>C trip a</span><span>D place</span><span>E octane</span><span>F $/G</span><span>G gallons</span><span>H cost</span><span>I notes</span></div>
+      </div>
+      <div class="cap">Summary from the README. Your own formula columns (mpg, cost per mile) are never overwritten, and are copied down when a new row has none.</div>
+    </div>
+    <div class="copy">
+      <div class="kicker"><i></i>Android · Kotlin</div>
+      <h2>GasLog</h2>
+      <p>Log a fill-up from photos of the pump and the dash: Gemini reads the numbers, you check them, and one tap adds a row to your Google Sheet, one tab per car. A live scan mode reads the numbers on the phone as you point the camera, with no upload. It also tracks mpg, cost per mile and maintenance, and queues fill-ups saved without signal.</p>
+      <dl class="specs">
+        <div><dt>Photos</dt><dd>pump + dash</dd></div>
+        <div><dt>MPG alert</dt><dd>15% drop</dd></div>
+        <div><dt>Sheet</dt><dd>one tab per car</dd></div>
+      </dl>
+      <div class="tags"><span>Gemini</span><span>Google Sheets API</span><span>Live scan</span><span>Partial fills</span><span>Maintenance reminders</span><span>Offline queue</span><span>Widget + Quick Settings tile</span></div>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/R0x7/GasLog/releases/latest/download/GasLog.apk">Download APK</a>
+        <a class="btn" href="https://github.com/R0x7/GasLog">View code</a>
+      </div>
+    </div>
+  </section>
   <section class="feature" id="garminrace">
     <div class="shots">
       <div class="shot watch"><img src="img/garmin-screens.png" width="1288" height="892" alt="Six GarminRace watch screens: ready, armed, running lap, behind record, new best, and lap done"></div>
@@ -237,30 +265,6 @@ h2 { font-family: var(--display); font-weight: 600; font-size: clamp(28px, 3.6vw
       </div>
     </div>
   </section>
-  <section class="feature" id="whistlesong">
-    <div class="shots">
-      <div class="whistle">
-        <canvas id="whistle-canvas" width="1200" height="520" aria-label="A whistled pitch trace being snapped to notes on a 16th-note grid"></canvas>
-        <div class="whistle-legend"><span><i style="background:var(--muted)"></i>raw whistle pitch</span><span><i style="background:var(--accent)"></i>autotuned notes</span><span><i style="background:var(--line)"></i>16th-note grid</span></div>
-      </div>
-      <div class="cap">How the app hears you: pitch is tracked live, then snapped to the key and quantized to the grid before the band joins in.</div>
-    </div>
-    <div class="copy">
-      <div class="kicker"><i></i>Android · Kotlin</div>
-      <h2>WhistleSong</h2>
-      <p>Whistle a melody into your phone and the app autotunes it, finds the key, then writes the rest of the song around it in a style you pick. Bass, chords, and drums are arranged and rendered by a small built-in synth. Everything runs on-device and offline, with no network and no API keys.</p>
-      <dl class="specs">
-        <div><dt>Pitch range</dt><dd>350–4200 Hz</dd></div>
-        <div><dt>Styles</dt><dd>6</dd></div>
-        <div><dt>Grid</dt><dd>1/16 note</dd></div>
-      </dl>
-      <div class="tags"><span>YIN pitch detector</span><span>Markov composer</span><span>8-Bit</span><span>Rock</span><span>Lo-Fi</span><span>Synthwave</span><span>Jazz</span><span>Music Box</span></div>
-      <div class="actions">
-        <a class="btn primary" href="https://github.com/R0x7/WhistleSong/releases/latest">Download APK</a>
-        <a class="btn" href="https://github.com/R0x7/WhistleSong">View code</a>
-      </div>
-    </div>
-  </section>
   <!-- featured:end -->
 
 
@@ -272,9 +276,9 @@ h2 { font-family: var(--display); font-weight: 600; font-size: clamp(28px, 3.6vw
       <div class="cards">
         <article class="card">
           <div class="card-kicker">Android · Kotlin</div>
-          <h4><a href="https://github.com/R0x7/GasLog">GasLog</a></h4>
-          <p>Snap the pump, Trip A and the odometer; Gemini reads the numbers, you check them, and one tap adds a row to your Google Sheet. Includes a live scan mode that reads the numbers on the phone and works offline.</p>
-          <div class="card-foot"><span>Updated Dec 2026</span><a href="https://github.com/R0x7/GasLog">Code</a><a href="https://github.com/R0x7/GasLog/releases/latest/download/GasLog.apk">APK</a></div>
+          <h4><a href="https://github.com/R0x7/WhistleSong">WhistleSong</a></h4>
+          <p>Whistle a melody and the app autotunes it, finds the key, then writes the rest of the song around it in one of six styles, with bass, chords and drums from a built-in synth. Runs on-device and offline, with no API keys.</p>
+          <div class="card-foot"><span>Updated Nov 2026</span><a href="https://github.com/R0x7/WhistleSong">Code</a><a href="https://github.com/R0x7/WhistleSong/releases/latest">APK</a></div>
         </article>
         <article class="card">
           <div class="card-kicker">Android · Kotlin</div>
