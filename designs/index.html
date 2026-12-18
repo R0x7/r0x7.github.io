@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Every past design of the R0x7 projects homepage, kept as full working pages: 2 layers under today's site.">
+<title>Past designs · R0x7 Projects</title>
+<style>
+:root { --bg: #f4f3ef; --sheet: #ffffff; --sheet-2: #e9e7e1; --ink: #18181a; --muted: #4f4f55; --line: #c9c6be; --accent: #3b4fa8; --accent-ink: #ffffff; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #141416; --sheet: #1f1f23; --sheet-2: #2a2a2f; --ink: #f0efea; --muted: #b5b4ae; --line: #45454c; --accent: #9fb0ff; --accent-ink: #10142b; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #141416; --sheet: #1f1f23; --sheet-2: #2a2a2f; --ink: #f0efea; --muted: #b5b4ae; --line: #45454c; --accent: #9fb0ff; --accent-ink: #10142b; color-scheme: dark; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+header, main, footer { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+header { padding-top: 40px; }
+.back { font-size: 15px; }
+h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.05; letter-spacing: -.02em; margin: 14px 0 10px; }
+.intro { max-width: 62ch; margin: 0; color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 28px 0 8px; }
+.tools[hidden] { display: none; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+button, input { font: inherit; font-size: 15px; }
+.chip, .act { min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--sheet); color: var(--ink); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.act.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.search { min-height: 40px; padding: 6px 12px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--sheet); color: var(--ink); width: min(260px, 100%); }
+.count { margin: 0; color: var(--muted); font-size: 15px; }
+.stack { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 40px 34px; }
+.sheet { position: relative; }
+.sheet::before, .sheet::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--sheet-2); }
+.sheet::before { transform: translate(12px, 12px); }
+.sheet::after { transform: translate(6px, 6px); background: var(--sheet); }
+.card { position: relative; z-index: 1; display: flex; flex-direction: column; height: 100%; background: var(--sheet); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; color: var(--ink); text-decoration: none; box-shadow: 0 1px 2px rgba(0,0,0,.08); transition: transform .2s ease; }
+.card:hover { transform: translate(-3px, -3px); }
+.card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 1px solid var(--line); background: var(--sheet-2); }
+.body { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px 20px; }
+.no { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.card h2 { margin: 0; font-size: 22px; line-height: 1.2; }
+.meta, .theme { color: var(--muted); font-size: 15px; }
+.hl { font-style: italic; }
+[data-today] .card { border-color: var(--accent); border-width: 2px; }
+footer { padding: 56px 16px 40px; color: var(--muted); font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="/">&#8592; Today's site</a>
+  <h1>Every version of this site</h1>
+  <p class="intro">The R0x7 homepage redesigns itself every day. Each layer below is a full, working copy of an older version — open one and keep peeling back. 2 layers so far.</p>
+</header>
+<main>
+  <div class="tools" hidden>
+    <div class="chips" role="group" aria-label="Filter by layout style"><button type="button" class="chip" aria-pressed="true" data-l="">All</button><button type="button" class="chip" aria-pressed="false" data-l="classic feature rows">classic feature rows</button><button type="button" class="chip" aria-pressed="false" data-l="editorial magazine">editorial magazine</button><button type="button" class="chip" aria-pressed="false" data-l="fixed sidebar + dashboard panels">fixed sidebar + dashboard panels</button></div>
+    <label><input class="search" type="search" placeholder="Search name, theme, headline" aria-label="Search layers"></label>
+    <button type="button" class="act" id="sort" aria-pressed="false">Oldest first</button>
+    <button type="button" class="act" id="surprise">Surprise me</button>
+    <button type="button" class="act primary" id="peel">Start peeling</button>
+  </div>
+  <p class="count" aria-live="polite" id="count">2 past layers under today's site.</p>
+  <ol class="stack" id="stack">
+<li class="sheet" data-today data-layout="fixed sidebar + dashboard panels" data-text="field station moss green on contour-lined survey paper, deep pine at night; archivo + ibm plex mono field notes on twenty public projects.">
+  <a class="card" href="/">
+    <img src="/designs/thumbs/today.webp" width="640" height="400" alt="Field Station design screenshot">
+    <span class="body">
+      <span class="no">Today's live site · top layer</span>
+      <h2>Field Station</h2>
+      <span class="meta">Dec 18, 2026 · fixed sidebar + dashboard panels</span>
+      <span class="theme">Moss green on contour-lined survey paper, deep pine at night; Archivo + IBM Plex Mono</span>
+      <span class="hl">&#8220;Field notes on twenty public projects.&#8221;</span>
+    </span>
+  </a>
+</li><li class="sheet" data-layout="editorial magazine" data-text="riso press two-ink risograph zine: fluoro pink and yellow on paper stock, halftone dots, big grotesque type hand-built software, hot off the press.">
+  <a class="card" href="/designs/2026-12-18-riso-press/">
+    <img src="/designs/thumbs/2026-12-18-riso-press.webp" width="640" height="400" alt="Riso Press design screenshot">
+    <span class="body">
+      <span class="no">Layer 1 of 2</span>
+      <h2>Riso Press</h2>
+      <span class="meta">Dec 18, 2026 · editorial magazine</span>
+      <span class="theme">Two-ink risograph zine: fluoro pink and yellow on paper stock, halftone dots, big grotesque type</span>
+      <span class="hl">&#8220;Hand-built software, hot off the press.&#8221;</span>
+    </span>
+  </a>
+</li><li class="sheet" data-layout="classic feature rows" data-text="original the classic page: alternating screenshot rows and compact cards, dark-first, chakra petch + instrument sans long nights, shipped builds.">
+  <a class="card" href="/designs/original/">
+    <img src="/designs/thumbs/original.webp" width="640" height="400" alt="Original design screenshot">
+    <span class="body">
+      <span class="no">Layer 2 of 2</span>
+      <h2>Original</h2>
+      <span class="meta">Dec 17, 2026 · classic feature rows</span>
+      <span class="theme">The classic page: alternating screenshot rows and compact cards, dark-first, Chakra Petch + Instrument Sans</span>
+      <span class="hl">&#8220;Long nights, shipped builds.&#8221;</span>
+    </span>
+  </a>
+</li>
+  </ol>
+</main>
+<footer><p>Layers are frozen copies of each day's homepage. <a href="/">Back to today's site</a> · <a href="https://github.com/R0x7">github.com/R0x7</a></p></footer>
+<script>
+(function () {
+  var tools = document.querySelector('.tools'), list = document.getElementById('stack'), count = document.getElementById('count');
+  var items = [].slice.call(list.children), layers = items.filter(function (li) { return !li.hasAttribute('data-today'); });
+  var f = '', q = '';
+  tools.hidden = false;
+  function apply() {
+    var n = 0;
+    items.forEach(function (li) {
+      var show = (!f || li.dataset.layout === f) && (!q || li.dataset.text.indexOf(q) > -1);
+      li.hidden = !show; if (show && !li.hasAttribute('data-today')) n++;
+    });
+    count.textContent = n + ' of ' + layers.length + ' past layers shown.';
+  }
+  tools.querySelectorAll('.chip').forEach(function (b) {
+    b.addEventListener('click', function () {
+      tools.querySelectorAll('.chip').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      f = b.dataset.l; apply();
+    });
+  });
+  tools.querySelector('.search').addEventListener('input', function (e) { q = e.target.value.trim().toLowerCase(); apply(); });
+  document.getElementById('sort').addEventListener('click', function () {
+    var old = this.getAttribute('aria-pressed') !== 'true';
+    this.setAttribute('aria-pressed', old); this.textContent = old ? 'Newest first' : 'Oldest first';
+    var top = items[0], rest = layers.slice(); if (old) rest.reverse();
+    list.appendChild(top); rest.forEach(function (li) { list.appendChild(li); });
+  });
+  document.getElementById('surprise').addEventListener('click', function () {
+    location.href = layers[Math.floor(Math.random() * layers.length)].querySelector('a').getAttribute('href');
+  });
+  document.getElementById('peel').addEventListener('click', function () { location.href = layers[0].querySelector('a').getAttribute('href'); });
+})();
+</script>
+</body>
+</html>

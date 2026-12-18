@@ -1,0 +1,22 @@
+[
+  {
+    "slug": "2026-12-18-riso-press",
+    "date": "2026-12-18",
+    "name": "Riso Press",
+    "layout": "editorial magazine",
+    "theme": "Two-ink risograph zine: fluoro pink and yellow on paper stock, halftone dots, big grotesque type",
+    "headline": "Hand-built software, hot off the press.",
+    "commit": "53c374a",
+    "thumb": "thumbs/2026-12-18-riso-press.webp"
+  },
+  {
+    "slug": "original",
+    "date": "2026-12-17",
+    "name": "Original",
+    "layout": "classic feature rows",
+    "theme": "The classic page: alternating screenshot rows and compact cards, dark-first, Chakra Petch + Instrument Sans",
+    "headline": "Long nights, shipped builds.",
+    "commit": "7450918",
+    "thumb": "thumbs/original.webp"
+  }
+]
