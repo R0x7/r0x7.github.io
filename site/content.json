@@ -1,0 +1,772 @@
+{
+  "_about": "Project content for r0x7.github.io. index.html is rendered from this file; the design changes daily, this content changes only when projects change.",
+  "site": {
+    "title": "R0x7 Projects",
+    "description": "Projects by R0x7: WhistleSong and Ularn for Android, GarminRace for Garmin watches, Ularn in the browser, plus GasLog, WhistleIdentify, py-ularn and more."
+  },
+  "masthead": {
+    "handle": "github.com/R0x7",
+    "handle_html": "github.com/<b>R0x7</b>",
+    "github_url": "https://github.com/R0x7",
+    "headline_html": "Long nights, <em>shipped</em> builds.",
+    "lede": "Side projects for the longest nights of the year: Android apps with ready-to-install APKs, a Garmin lap timer, and a roguelike you can play in your browser or hand to an AI agent.",
+    "platforms": [
+      "Android · Kotlin",
+      "Android · NDK",
+      "Garmin · Connect IQ",
+      "Web · WebAssembly",
+      "Python · MCP"
+    ]
+  },
+  "nav": [
+    {
+      "label": "Ularn",
+      "href": "#ularn"
+    },
+    {
+      "label": "py-ularn",
+      "href": "#py-ularn"
+    },
+    {
+      "label": "GasLog",
+      "href": "#gaslog"
+    },
+    {
+      "label": "GarminRace",
+      "href": "#garminrace"
+    },
+    {
+      "label": "More",
+      "href": "#more"
+    },
+    {
+      "label": "GitHub",
+      "href": "https://github.com/R0x7"
+    }
+  ],
+  "featured": [
+    {
+      "id": "ularn",
+      "repo": "android-ularn",
+      "kicker": "Android · NDK  /  Web · WebAssembly",
+      "title": "Ularn",
+      "paragraphs": [
+        "Julian Olds' 2004 roguelike, Ularn 1.6.3a, brought to modern devices without rewriting it. The original C game core runs almost unmodified: on Android through the NDK with a Kotlin UI, pinch-to-zoom map, save slots, and fully customizable on-screen controls; in the browser compiled to WebAssembly with a shared leaderboard."
+      ],
+      "specs": [
+        {
+          "label": "Source",
+          "value": "1.6.3a"
+        },
+        {
+          "label": "Android",
+          "value": "7.0+"
+        },
+        {
+          "label": "Checkpoint",
+          "value": "every 25 moves"
+        }
+      ],
+      "tags": [
+        "C via NDK / JNI",
+        "Kotlin UI",
+        "Emscripten",
+        "TalkBack + text scaling",
+        "Bluetooth keyboard",
+        "GPL v2"
+      ],
+      "buttons": [
+        {
+          "label": "Play in browser",
+          "href": "https://r0x7.github.io/ularn-wild/",
+          "primary": true
+        },
+        {
+          "label": "Download APK",
+          "href": "https://github.com/R0x7/android-ularn/releases/latest/download/ularn.apk",
+          "primary": false
+        },
+        {
+          "label": "View code",
+          "href": "https://github.com/R0x7/android-ularn",
+          "primary": false
+        }
+      ],
+      "media": [
+        {
+          "type": "images",
+          "layout": "single",
+          "images": [
+            {
+              "src": "img/ularn-start.png",
+              "width": 785,
+              "height": 560,
+              "alt": "Ularn Web start screen with name, character, Wild Edition and Dungeon Radio options"
+            }
+          ]
+        },
+        {
+          "type": "images",
+          "layout": "pair",
+          "images": [
+            {
+              "src": "img/ularn-class.jpg",
+              "width": 800,
+              "height": 600,
+              "alt": "Ularn character class selection screen"
+            },
+            {
+              "src": "img/ularn-map.png",
+              "width": 800,
+              "height": 600,
+              "alt": "Ularn home level with the original tile graphics"
+            }
+          ]
+        }
+      ],
+      "caption": "Browser build, captured on the live site. The Android app renders the same tiles with on-screen controls.",
+      "nav_label": "Ularn"
+    },
+    {
+      "id": "py-ularn",
+      "repo": "py-ularn",
+      "kicker": "Python · MCP server",
+      "title": "py-ularn",
+      "paragraphs": [
+        "A function-by-function Python port of Ularn 1.6.3a that keeps the original formulas, messages and quirks. Play it in a terminal, or with <code>--web</code> in a browser using the original 32×32 sprite tiles. It also includes an MCP server so AI agents can play, with seeded games for replays, recorded runs and post-mortems."
+      ],
+      "specs": [
+        {
+          "label": "Python",
+          "value": "3.10+"
+        },
+        {
+          "label": "Dependencies",
+          "value": "none"
+        },
+        {
+          "label": "MCP tools",
+          "value": "30"
+        }
+      ],
+      "tags": [
+        "Terminal + web",
+        "Sprite tiles",
+        "MCP over stdio",
+        "Seeded replays",
+        "Live spectator page"
+      ],
+      "buttons": [
+        {
+          "label": "Watch agent replays",
+          "href": "replays/",
+          "primary": true
+        },
+        {
+          "label": "View code",
+          "href": "https://github.com/R0x7/py-ularn",
+          "primary": false
+        }
+      ],
+      "media": [
+        {
+          "type": "images",
+          "layout": "single",
+          "images": [
+            {
+              "src": "img/py-ularn-watch.png",
+              "width": 932,
+              "height": 536,
+              "alt": "py-ularn spectator page: an agent on dungeon level 1 next to a hobgoblin and a throne, with the Agent thoughts log below"
+            }
+          ]
+        },
+        {
+          "type": "panel",
+          "items": [
+            {
+              "kind": "line",
+              "prompt": "$",
+              "text": "claude mcp add pyularn -- python -m pyularn.mcp_server --watch 8765"
+            },
+            {
+              "kind": "note",
+              "text": "Game and skill tools an agent can call"
+            },
+            {
+              "kind": "chips",
+              "items": [
+                "new_game",
+                "send_keys",
+                "move",
+                "get_screen",
+                "get_state",
+                "key_reference",
+                "end_game",
+                "explore",
+                "travel_to",
+                "pick_up",
+                "take_stairs",
+                "fight",
+                "flee",
+                "rest",
+                "buy",
+                "summarize_run",
+                "list_runs",
+                "get_run"
+              ]
+            }
+          ]
+        }
+      ],
+      "caption": "The MCP server's live spectator page while a client drives the <code>explore</code> tool on level 1. Same sprite tiles as <code>pyularn --web</code>.",
+      "nav_label": "py-ularn"
+    },
+    {
+      "id": "gaslog",
+      "repo": "GasLog",
+      "kicker": "Android · Kotlin",
+      "title": "GasLog",
+      "paragraphs": [
+        "Log a fill-up from photos of the pump and the dash: Gemini reads the numbers, you check them, and one tap adds a row to your Google Sheet, one tab per car. A live scan mode reads the numbers on the phone as you point the camera, with no upload. It also tracks mpg, cost per mile and maintenance, and queues fill-ups saved without signal."
+      ],
+      "specs": [
+        {
+          "label": "Photos",
+          "value": "pump + dash"
+        },
+        {
+          "label": "MPG alert",
+          "value": "15% drop"
+        },
+        {
+          "label": "Sheet",
+          "value": "one tab per car"
+        }
+      ],
+      "tags": [
+        "Gemini",
+        "Google Sheets API",
+        "Live scan",
+        "Partial fills",
+        "Maintenance reminders",
+        "Offline queue",
+        "Widget + Quick Settings tile"
+      ],
+      "buttons": [
+        {
+          "label": "Download APK",
+          "href": "https://github.com/R0x7/GasLog/releases/latest/download/GasLog.apk",
+          "primary": true
+        },
+        {
+          "label": "View code",
+          "href": "https://github.com/R0x7/GasLog",
+          "primary": false
+        }
+      ],
+      "media": [
+        {
+          "type": "panel",
+          "items": [
+            {
+              "kind": "note",
+              "text": "One fill-up, start to finish"
+            },
+            {
+              "kind": "line",
+              "prompt": "1",
+              "text": "Snap the pump, Trip A and the odometer, in any order"
+            },
+            {
+              "kind": "line",
+              "prompt": "2",
+              "text": "Gemini reads the numbers; the app checks the pump math, odometer and Trip A"
+            },
+            {
+              "kind": "line",
+              "prompt": "3",
+              "text": "You confirm, and one tap adds a row to the car's tab in your Google Sheet"
+            },
+            {
+              "kind": "note",
+              "text": "Columns written to the sheet"
+            },
+            {
+              "kind": "chips",
+              "items": [
+                "A date",
+                "B odometer",
+                "C trip a",
+                "D place",
+                "E octane",
+                "F $/G",
+                "G gallons",
+                "H cost",
+                "I notes"
+              ]
+            }
+          ]
+        }
+      ],
+      "caption": "Summary from the README. Your own formula columns (mpg, cost per mile) are never overwritten, and are copied down when a new row has none.",
+      "nav_label": "GasLog"
+    },
+    {
+      "id": "garminrace",
+      "repo": "GarminRace",
+      "kicker": "Garmin · Connect IQ · Monkey C",
+      "title": "GarminRace",
+      "paragraphs": [
+        "A GPS lap timer for track days and motorsport on the Garmin Venu 2. Start/finish crossings are interpolated between GPS fixes so laps are timed to the hundredth, with a live delta against your record lap, split lines for sectors, and vibration and tone alerts. Sessions save to Garmin Connect as FIT activities with the GPS track, heart rate, and lap data."
+      ],
+      "specs": [
+        {
+          "label": "Resolution",
+          "value": "0.01 s"
+        },
+        {
+          "label": "Line radius",
+          "value": "25 m"
+        },
+        {
+          "label": "Saved tracks",
+          "value": "20"
+        }
+      ],
+      "tags": [
+        "Circuit",
+        "Sprint",
+        "Drag",
+        "direction-aware lines",
+        "2 splits · 3 sectors",
+        "HR strap",
+        "FIT export"
+      ],
+      "buttons": [
+        {
+          "label": "View code",
+          "href": "https://github.com/R0x7/GarminRace",
+          "primary": true
+        }
+      ],
+      "media": [
+        {
+          "type": "images",
+          "layout": "watch",
+          "images": [
+            {
+              "src": "img/garmin-screens.png",
+              "width": 1288,
+              "height": 892,
+              "alt": "Six GarminRace watch screens: ready, armed, running lap, behind record, new best, and lap done"
+            }
+          ]
+        },
+        {
+          "type": "images",
+          "layout": "watch",
+          "images": [
+            {
+              "src": "img/garmin-lap-history.png",
+              "width": 852,
+              "height": 416,
+              "alt": "GarminRace lap history screen"
+            }
+          ]
+        }
+      ],
+      "caption": "Ready, armed, lap running, then the verdict: red when behind your record, green on a new best, yellow on a completed lap.",
+      "nav_label": "GarminRace"
+    }
+  ],
+  "more": {
+    "id": "more",
+    "heading": "More projects",
+    "all_link": {
+      "label": "See all repositories",
+      "href": "https://github.com/R0x7?tab=repositories"
+    }
+  },
+  "groups": [
+    "Android",
+    "Web & desktop",
+    "More Ularn",
+    "Hardware",
+    "3D-printing forks",
+    "RuneLite forks"
+  ],
+  "cards": [
+    {
+      "group": "Android",
+      "repo": "WhistleSong",
+      "url": "https://github.com/R0x7/WhistleSong",
+      "platform": "Android · Kotlin",
+      "fork": false,
+      "archived": false,
+      "description": "Whistle a melody and the app autotunes it, finds the key, then writes the rest of the song around it in one of six styles, with bass, chords and drums from a built-in synth. Runs on-device and offline, with no API keys.",
+      "updated": "Nov 2026",
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/R0x7/WhistleSong"
+        },
+        {
+          "label": "APK",
+          "href": "https://github.com/R0x7/WhistleSong/releases/latest"
+        }
+      ]
+    },
+    {
+      "group": "Android",
+      "repo": "wallpaper-changer",
+      "url": "https://github.com/R0x7/wallpaper-changer",
+      "platform": "Android · Kotlin",
+      "fork": false,
+      "archived": false,
+      "description": "Switches your wallpaper at set times of day. Each entry is an image, a start time and a target: home screen, lock screen or both, so the two screens can follow separate schedules. Needs Android 10 or newer.",
+      "updated": "Dec 2026",
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/R0x7/wallpaper-changer"
+        }
+      ]
+    },
+    {
+      "group": "Android",
+      "repo": "HotFeed",
+      "url": "https://github.com/R0x7/HotFeed",
+      "platform": "Android · Kotlin",
+      "fork": false,
+      "archived": false,
+      "description": "Today's hot news on AI, MCP servers, agent skills, new projects and hardware in one list, with an optional home-screen widget. Pulls from Hacker News, GitHub, Lobsters and Hugging Face daily papers, tags stories by topic and refreshes every 6 hours.",
+      "updated": "Dec 2026",
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/R0x7/HotFeed"
+        }
+      ]
+    },
+    {
+      "group": "Android",
+      "repo": "lineageos-23.2-sabrina",
+      "url": "https://github.com/R0x7/lineageos-23.2-sabrina",
+      "platform": "Fork · Android TV ROM",
+      "fork": true,
+      "archived": false,
+      "description": "An experimental LineageOS 23.2 (Android 16) port for the Chromecast with Google TV 4K, running on its Android 14 bootloader with a repaired 5.15 kernel. Holds the device tree, patches, pinned manifests and build guides; no ROM image, you build and sign it yourself. Tested on one device and needs sabrina-unlock-v2 to unlock the bootloader.",
+      "updated": "Nov 2026",
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/R0x7/lineageos-23.2-sabrina"
+        }
+      ]
+    },
+    {
+      "group": "Android",
+      "repo": "sabrina-lineageos",
+      "url": "https://github.com/R0x7/sabrina-lineageos",
+      "platform": "Android TV · Shell",
+      "fork": false,
+      "archived": false,
+      "description": "Notes, scripts and patches from building LineageOS 23.2 (Android 16) for a Chromecast with Google TV 4K on top of the port above: a rebuilt kernel, enforcing SELinux, self-signed release keys, Lineage recovery and a custom home screen, SabrinaHome. Includes before/after speed benchmarks and a dated runbook. No images or keys; you rebuild it yourself.",
+      "updated": "Dec 2026",
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/R0x7/sabrina-lineageos"
+        }
+      ]
+    },
+    {
+      "group": "Web & desktop",
+      "repo": "WhistleIdentify",
+      "url": "https://github.com/R0x7/WhistleIdentify",
+      "platform": "Web · JavaScript",
+      "fork": false,
+      "archived": false,
+      "description": "Whistle a tune into the microphone and it tells you which song it is. Runs entirely in the browser with no server, and you can teach it new songs. Also wrapped as an Android app.",
+      "updated": "Nov 2026",
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/R0x7/WhistleIdentify"
+        },
+        {
+          "label": "APK",
+          "href": "https://github.com/R0x7/WhistleIdentify/releases/download/android-latest/whistle-identify.apk"
+        }
+      ]
+    },
+    {
+      "group": "Web & desktop",
+      "repo": "pihole-dashboard",
+      "url": "https://github.com/R0x7/pihole-dashboard",
+      "platform": "Windows · TypeScript",
+      "fork": false,
+      "archived": false,
+      "description": "A desktop widget for Pi-hole v6 that shows query graphs, top blocked domains and top clients, and stays on the desktop behind your other windows.",
+      "updated": "Dec 2026",
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/R0x7/pihole-dashboard"
+        }
+      ]
+    },
+    {
+      "group": "Web & desktop",
+      "repo": "garminactivitylocation",
+      "url": "https://github.com/R0x7/garminactivitylocation",
+      "platform": "Python · CLI",
+      "fork": false,
+      "archived": false,
+      "description": "Downloads your Garmin Connect activities and groups them by where they started, sorted by count or distance. Can find the activities closest to a place and export a CSV and a clustered map. Also reads a Garmin data export without logging in.",
+      "updated": "Nov 2026",
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/R0x7/garminactivitylocation"
+        }
+      ]
+    },
+    {
+      "group": "Web & desktop",
+      "repo": "elkhorn-map-web",
+      "url": "https://github.com/R0x7/elkhorn-map-web",
+      "platform": "Web · Flutter",
+      "fork": false,
+      "archived": false,
+      "description": "The Elkhorn property map as a web app. The repo holds only the built Flutter web files, which are published on GitHub Pages.",
+      "updated": "Dec 2026",
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/R0x7/elkhorn-map-web"
+        },
+        {
+          "label": "Pages",
+          "href": "https://r0x7.github.io/elkhorn-map-web/"
+        }
+      ]
+    },
+    {
+      "group": "More Ularn",
+      "repo": "ularn-wild",
+      "url": "https://github.com/R0x7/ularn-wild",
+      "platform": "Android · Web · C",
+      "fork": false,
+      "archived": false,
+      "description": "Experimental \"Wild Edition\" of the Android Ularn port with off-the-wall extras such as a chiptune radio, monster trading cards, pets, fishing and a Polaroid camera. Installs beside the normal app, and every feature can be switched off.",
+      "updated": "Dec 2026",
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/R0x7/ularn-wild"
+        },
+        {
+          "label": "Play in browser",
+          "href": "https://r0x7.github.io/ularn-wild/"
+        },
+        {
+          "label": "APK",
+          "href": "https://github.com/R0x7/ularn-wild/releases/download/wild-latest/ularn-wild.apk"
+        }
+      ]
+    },
+    {
+      "group": "More Ularn",
+      "repo": "ularn-1.6.3a",
+      "url": "https://github.com/R0x7/ularn-1.6.3a",
+      "platform": "C",
+      "fork": false,
+      "archived": false,
+      "description": "The untouched upstream source, kept as the base for the ports above.",
+      "updated": "Nov 2026",
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/R0x7/ularn-1.6.3a"
+        }
+      ]
+    },
+    {
+      "group": "Hardware",
+      "repo": "rgb-matrix",
+      "url": "https://github.com/R0x7/rgb-matrix",
+      "platform": "C++",
+      "fork": false,
+      "archived": false,
+      "description": "Three chained 64x64 HUB75 panels on a Raspberry Pi 3B+, arranged as a cube corner. Rotates through ambient, clock, PC-stats and audio-visualizer scenes, with a Windows sender and remote control.",
+      "updated": "Dec 2026",
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/R0x7/rgb-matrix"
+        }
+      ]
+    },
+    {
+      "group": "3D-printing forks",
+      "repo": "OrcaSlicer-bambulab",
+      "url": "https://github.com/R0x7/OrcaSlicer-bambulab",
+      "platform": "Fork",
+      "fork": true,
+      "archived": false,
+      "description": "OrcaSlicer with BambuNetwork support restored for Bambu Lab printers, so internet access and printing work as before.",
+      "updated": "Apr 2026",
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/R0x7/OrcaSlicer-bambulab"
+        }
+      ]
+    },
+    {
+      "group": "3D-printing forks",
+      "repo": "Configurations",
+      "url": "https://github.com/R0x7/Configurations",
+      "platform": "Fork",
+      "fork": true,
+      "archived": true,
+      "description": "Marlin firmware configurations.",
+      "updated": "Nov 2022",
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/R0x7/Configurations"
+        }
+      ]
+    },
+    {
+      "group": "RuneLite forks",
+      "repo": "BH-Pages",
+      "url": "https://github.com/R0x7/BH-Pages",
+      "platform": "Fork · RuneLite plugin",
+      "fork": true,
+      "archived": false,
+      "description": "A RuneLite plugin for Bounty Hunter that opens when a target is assigned and shows their combat, total and skill levels and Bounty Hunter and Last Man Standing kill counts, with a notepad for each opponent and a session history of targets.",
+      "updated": "Dec 2026",
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/R0x7/BH-Pages"
+        }
+      ]
+    },
+    {
+      "group": "RuneLite forks",
+      "repo": "runelite",
+      "url": "https://github.com/R0x7/runelite",
+      "platform": "Fork · Java",
+      "fork": true,
+      "archived": false,
+      "description": "A fork of RuneLite, the free, open source Old School RuneScape client with a plugin API and cache tools.",
+      "updated": "Dec 2026",
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/R0x7/runelite"
+        },
+        {
+          "label": "Homepage",
+          "href": "https://runelite.net"
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "links": [],
+    "note": "Today's design: {name} · the site redesigns itself daily"
+  },
+  "components": {
+    "whistle-chart": {
+      "file": "site/components/whistle-chart.js",
+      "project": "whistlesong",
+      "canvas_id": "whistle-canvas",
+      "css_vars": [
+        "--line",
+        "--muted",
+        "--accent",
+        "--mono"
+      ]
+    }
+  },
+  "retired_featured": {
+    "whistlesong": {
+      "id": "whistlesong",
+      "repo": "WhistleSong",
+      "kicker": "Android · Kotlin",
+      "title": "WhistleSong",
+      "paragraphs": [
+        "Whistle a melody into your phone and the app autotunes it, finds the key, then writes the rest of the song around it in a style you pick. Bass, chords, and drums are arranged and rendered by a small built-in synth. Everything runs on-device and offline, with no network and no API keys."
+      ],
+      "specs": [
+        {
+          "label": "Pitch range",
+          "value": "350–4200 Hz"
+        },
+        {
+          "label": "Styles",
+          "value": "6"
+        },
+        {
+          "label": "Grid",
+          "value": "1/16 note"
+        }
+      ],
+      "tags": [
+        "YIN pitch detector",
+        "Markov composer",
+        "8-Bit",
+        "Rock",
+        "Lo-Fi",
+        "Synthwave",
+        "Jazz",
+        "Music Box"
+      ],
+      "buttons": [
+        {
+          "label": "Download APK",
+          "href": "https://github.com/R0x7/WhistleSong/releases/latest",
+          "primary": true
+        },
+        {
+          "label": "View code",
+          "href": "https://github.com/R0x7/WhistleSong",
+          "primary": false
+        }
+      ],
+      "media": [
+        {
+          "type": "chart",
+          "component": "whistle-chart",
+          "canvas_id": "whistle-canvas",
+          "width": 1200,
+          "height": 520,
+          "aria_label": "A whistled pitch trace being snapped to notes on a 16th-note grid",
+          "legend": [
+            {
+              "label": "raw whistle pitch",
+              "color_var": "--muted"
+            },
+            {
+              "label": "autotuned notes",
+              "color_var": "--accent"
+            },
+            {
+              "label": "16th-note grid",
+              "color_var": "--line"
+            }
+          ]
+        }
+      ],
+      "caption": "How the app hears you: pitch is tracked live, then snapped to the key and quantized to the grid before the band joins in.",
+      "retired": "2026-12-14",
+      "nav_label": "WhistleSong"
+    }
+  }
+}
