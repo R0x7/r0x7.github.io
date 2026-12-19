@@ -610,6 +610,22 @@
       ]
     },
     {
+      "group": "Hardware",
+      "repo": "turbo-miata",
+      "url": "https://github.com/R0x7/turbo-miata",
+      "platform": "Car · MegaSquirt",
+      "fork": false,
+      "archived": false,
+      "description": "A 1994 Miata turbo build tuned with Claude's help: each session a TunerStudio datalog comes in from the car, Claude reads it and writes a tune file with one change. Holds the build sheet, ECU wiring notes, every tune file, session notes, datalogs and a change log of what each fault turned out to be.",
+      "updated": "Dec 2026",
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/R0x7/turbo-miata"
+        }
+      ]
+    },
+    {
       "group": "3D-printing forks",
       "repo": "OrcaSlicer-bambulab",
       "url": "https://github.com/R0x7/OrcaSlicer-bambulab",

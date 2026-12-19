@@ -1,5 +1,15 @@
 [
   {
+    "slug": "2026-12-18-field-station",
+    "date": "2026-12-18",
+    "name": "Field Station",
+    "layout": "fixed sidebar + dashboard panels",
+    "theme": "Moss green on contour-lined survey paper, deep pine at night; Archivo + IBM Plex Mono instrument panels",
+    "headline": "Field notes on twenty public projects.",
+    "commit": "04b3dcb",
+    "thumb": "thumbs/2026-12-18-field-station.webp"
+  },
+  {
     "slug": "2026-12-18-riso-press",
     "date": "2026-12-18",
     "name": "Riso Press",
