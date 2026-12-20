@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Projects by R0x7: WhistleSong and Ularn for Android, GarminRace for Garmin watches, Ularn in the browser, plus GasLog, WhistleIdentify, py-ularn and more.">
+<title>Phosphor Shell · layer 1 · R0x7 Projects</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://r0x7.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=VT323&amp;display=swap">
+<style>
+/* Phosphor Shell: the homepage as one terminal session. Amber phosphor on near-black, with a cream line-printer paper look by day. */
+:root {
+  --bg: #f7f1e3; --bg-2: #efe6d0; --term: #fffaf0; --ink: #231703; --muted: #5a4523; --line: #cdb98f;
+  --accent: #8f4a00; --accent-ink: #ffffff; --hi: #6b3600; --tint: #f3e3c0; --shade: rgba(35, 23, 3, .07);
+  --glow: none; --frame: #1a1208; --frame-line: #4a3517; --frame-fg: #ffd89a;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --pix: "VT323", "JetBrains Mono", ui-monospace, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d0903; --bg-2: #140e05; --term: #110b04; --ink: #ffd99c; --muted: #d1a764; --line: #4b3616;
+    --accent: #ffb22e; --accent-ink: #1a1003; --hi: #ffc861; --tint: #22180a; --shade: rgba(255, 178, 46, .045);
+    --glow: 0 0 .35em rgba(255, 178, 46, .45); --frame: #050301; --frame-line: #5a4019; --frame-fg: #ffd99c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d0903; --bg-2: #140e05; --term: #110b04; --ink: #ffd99c; --muted: #d1a764; --line: #4b3616;
+  --accent: #ffb22e; --accent-ink: #1a1003; --hi: #ffc861; --tint: #22180a; --shade: rgba(255, 178, 46, .045);
+  --glow: 0 0 .35em rgba(255, 178, 46, .45); --frame: #050301; --frame-line: #5a4019; --frame-fg: #ffd99c;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.7 var(--mono); -webkit-text-size-adjust: 100%;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 3px, var(--shade) 3px 4px); }
+a { color: var(--hi); text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+code { font: inherit; color: var(--hi); background: var(--tint); padding: 0 .3em; border-radius: 3px; }
+.skip { position: absolute; left: 12px; top: -60px; background: var(--accent); color: var(--accent-ink); padding: 8px 12px; z-index: 10; font-weight: 700; }
+.skip:focus { top: 12px; }
+/* tmux-style status bar */
+.bar { position: sticky; top: 0; z-index: 5; background: var(--frame); color: var(--frame-fg); border-bottom: 1px solid var(--frame-line); }
+.bar ul { list-style: none; margin: 0 auto; padding: 0 clamp(8px, 2vw, 24px); max-width: 1320px; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: thin; }
+.bar li { flex: none; }
+.bar a { display: block; padding: 10px 12px; color: var(--frame-fg); text-decoration: none; font-size: 14px; white-space: nowrap; }
+.bar a span { color: #e0a040; }
+.bar a:hover, .bar a:focus-visible { background: #ffb22e; color: #1a1003; }
+.bar a:hover span, .bar a:focus-visible span { color: #1a1003; }
+.bar a:focus-visible { outline-color: #ffd99c; outline-offset: -3px; }
+.bar .sep { margin-left: auto; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 40px); }
+/* terminal window */
+.win { background: var(--term); border: 1px solid var(--line); border-radius: 10px; margin: 28px 0; box-shadow: 0 1px 0 var(--line), 0 18px 40px -28px rgba(0,0,0,.45); overflow: hidden; }
+.win > .tb { display: flex; align-items: center; gap: 8px; padding: 8px 14px; background: var(--bg-2); border-bottom: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.dots { display: inline-flex; gap: 6px; margin-right: 6px; }
+.dots i { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--muted); }
+.win > .body { padding: clamp(16px, 3vw, 36px); }
+.cmd { margin: 0 0 10px; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+.cmd b { color: var(--accent); font-weight: 700; }
+.cmd kbd { font: inherit; color: var(--ink); }
+.out { margin: 0 0 26px; }
+/* masthead */
+.who { font-size: 16px; margin: 0 0 26px; }
+.who a { font-weight: 700; }
+h1 { font: 400 clamp(46px, 8.4vw, 112px)/.92 var(--pix); letter-spacing: -.01em; margin: 0 0 18px; text-shadow: var(--glow); max-width: 15ch; }
+h1 em { font-style: normal; color: var(--accent); }
+.cursor { display: inline-block; width: .5em; height: .8em; background: var(--accent); margin-left: .12em; vertical-align: -.02em; animation: blink 1s steps(1) 6; }
+@keyframes blink { 50% { opacity: 0; } }
+.lede { font-size: clamp(15px, 1.5vw, 17px); max-width: 66ch; margin: 0 0 26px; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { border: 1px solid var(--line); background: var(--tint); padding: 2px 10px; border-radius: 4px; font-size: 13px; }
+.index { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.index a { display: grid; grid-template-columns: 4ch 1fr; gap: 1ch; text-decoration: none; color: var(--ink); padding: 2px 4px; border-radius: 3px; }
+.index a span { color: var(--muted); }
+.index a:hover, .index a:focus-visible { background: var(--accent); color: var(--accent-ink); }
+.index a:hover span, .index a:focus-visible span { color: var(--accent-ink); }
+.mast-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); gap: clamp(24px, 4vw, 56px); align-items: end; }
+/* featured */
+.proj .body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(20px, 3.4vw, 48px); align-items: start; }
+.proj:nth-of-type(even) .body > .txt { order: 2; }
+.kicker { color: var(--muted); margin: 0 0 4px; font-size: 14px; }
+h2 { font: 400 clamp(44px, 6vw, 76px)/1 var(--pix); margin: 0 0 14px; color: var(--accent); text-shadow: var(--glow); }
+h2 .n { color: var(--muted); font-size: .5em; vertical-align: .55em; margin-right: .3em; text-shadow: none; }
+.txt p { margin: 0 0 16px; }
+.specs { margin: 18px 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px dashed var(--line); border-radius: 6px; }
+.specs div { padding: 10px 12px; border-left: 1px dashed var(--line); min-width: 0; }
+.specs div:first-child { border-left: 0; }
+.specs dt { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.specs dd { margin: 2px 0 0; font: 400 26px/1.05 var(--pix); color: var(--ink); overflow-wrap: anywhere; }
+.tags { list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--muted); }
+.tags li::before { content: "--"; color: var(--accent); }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-block; padding: 9px 16px; border: 2px solid var(--accent); border-radius: 4px; font-weight: 700; font-size: 14px; text-decoration: none; color: var(--hi); background: transparent; }
+.btn::before { content: "[ "; } .btn::after { content: " ]"; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn:hover { background: var(--hi); border-color: var(--hi); color: var(--accent-ink); }
+.media { display: grid; gap: 14px; min-width: 0; }
+.shot { margin: 0; background: #0b0703; border: 1px solid var(--frame-line); border-radius: 8px; padding: 10px; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 3px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.watch { background: #000; }
+.panel { background: #0b0703; color: #ffd99c; border: 1px solid var(--frame-line); border-radius: 8px; padding: 18px; font-size: 14px; }
+.panel p { margin: 0 0 8px; overflow-wrap: anywhere; }
+.panel .pr { color: #ffb22e; margin-right: 1ch; font-weight: 700; }
+.panel .note { color: #d1a764; margin-top: 14px; }
+.panel .note::before { content: "# "; }
+.panel .note:first-child { margin-top: 0; }
+.panel ul { list-style: none; margin: 0 0 6px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.panel li { border: 1px solid #5a4019; padding: 1px 8px; border-radius: 3px; font-size: 13px; }
+.cap { margin: 0; color: var(--muted); font-size: 13px; }
+.cap::before { content: "// "; color: var(--accent); }
+/* ls -la */
+.grp { margin: 0 0 30px; }
+h3 { font: 700 15px/1.4 var(--mono); margin: 0 0 8px; color: var(--accent); }
+h3::before { content: "drwxr-xr-x  "; color: var(--muted); font-weight: 400; }
+.ls { list-style: none; margin: 0; padding: 0; border-top: 1px dashed var(--line); }
+.ls li { display: grid; grid-template-columns: minmax(150px, 15rem) minmax(0, 1fr) 9rem; gap: 6px 24px; padding: 14px 0; border-bottom: 1px dashed var(--line); }
+.ls h4 { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
+.ls h4 a { color: var(--ink); }
+.ls .plat { display: block; color: var(--muted); font-size: 13px; font-weight: 400; }
+.ls .flag { display: inline-block; margin-top: 4px; font-size: 12px; border: 1px solid var(--muted); color: var(--muted); padding: 0 6px; border-radius: 3px; font-weight: 400; }
+.ls p { margin: 0; }
+.ls .meta { font-size: 13px; color: var(--muted); }
+.ls .meta a { display: inline-block; margin-right: 10px; }
+.ls .meta time { display: block; color: var(--ink); }
+.all { margin: 10px 0 0; }
+footer { padding: 6px 0 48px; font-size: 14px; color: var(--muted); }
+footer p { margin: 0 0 6px; }
+footer a { color: var(--hi); }
+@media (max-width: 960px) {
+  .proj .body, .mast-grid { grid-template-columns: 1fr; }
+  .proj:nth-of-type(even) .body > .txt { order: 0; }
+  .ls li { grid-template-columns: minmax(0, 1fr) 8rem; }
+  .ls li > p { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 560px) {
+  body { font-size: 14px; }
+  .win { margin: 18px 0; border-radius: 8px; }
+  .specs dd { font-size: 22px; }
+  .specs div { padding: 8px; }
+  .ls li { grid-template-columns: 1fr; }
+  .ls li > p { grid-row: auto; }
+  .pair { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .cursor { animation: none; } }
+</style>
+</head>
+<body><!-- lyr:start --><div class="lyr-bar" role="region" aria-label="Past design layer"><style>.lyr-bar{all:initial;display:block;box-sizing:border-box;width:100%;margin:0;padding:8px 16px;background:#efefec;color:#151515;border-bottom:1px solid #8a8a86;font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;z-index:2147483000}
+.lyr-bar *{box-sizing:border-box}
+.lyr-in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;max-width:1600px;margin:0 auto}
+.lyr-id{display:flex;align-items:center;gap:10px;margin-right:auto;color:#151515;font:inherit}
+.lyr-g{position:relative;display:inline-block;width:16px;height:14px;flex:none}
+.lyr-g::before,.lyr-g::after,.lyr-g i{content:"";position:absolute;width:12px;height:9px;border:1.5px solid currentColor;border-radius:2px;background:#efefec}
+.lyr-g::before{left:4px;top:0}.lyr-g i{left:2px;top:2.5px;z-index:1}.lyr-g::after{left:0;top:5px;z-index:2}
+.lyr-bar.lyr-bar a{color:#151515;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:2px 0;margin:0;letter-spacing:normal;text-transform:none}
+.lyr-bar.lyr-bar a:focus-visible{outline:3px solid #151515;outline-offset:2px;border-radius:2px}
+.lyr-nav{display:flex;flex-wrap:wrap;gap:4px 16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lyr-bar{background:#1c1c1e;color:#f1f1ef;border-color:#6d6d70}:root:not([data-theme="light"]) .lyr-id,:root:not([data-theme="light"]) .lyr-bar.lyr-bar a{color:#f1f1ef}:root:not([data-theme="light"]) .lyr-bar.lyr-bar a:focus-visible{outline-color:#f1f1ef}:root:not([data-theme="light"]) .lyr-g::before,:root:not([data-theme="light"]) .lyr-g::after,:root:not([data-theme="light"]) .lyr-g i{background:#1c1c1e}}
+:root[data-theme="dark"] .lyr-bar{background:#1c1c1e;color:#f1f1ef;border-color:#6d6d70}:root[data-theme="dark"] .lyr-id,:root[data-theme="dark"] .lyr-bar.lyr-bar a{color:#f1f1ef}:root[data-theme="dark"] .lyr-bar.lyr-bar a:focus-visible{outline-color:#f1f1ef}:root[data-theme="dark"] .lyr-g::before,:root[data-theme="dark"] .lyr-g::after,:root[data-theme="dark"] .lyr-g i{background:#1c1c1e}</style><div class="lyr-in"><span class="lyr-id"><span class="lyr-g" aria-hidden="true"><i></i></span><span>Layer 1 of 4 · Phosphor Shell · Dec 19, 2026</span></span><nav class="lyr-nav" aria-label="Layers"><a href="/" rel="prev">↑ Today's site</a><a href="/designs/2026-12-18-field-station/" rel="next">↓ Older</a><a href="/designs/">All layers</a></nav></div><script>document.addEventListener("keydown",function(e){if(!e.altKey)return;var u=e.key==="ArrowUp"?"/":e.key==="ArrowDown"?"/designs/2026-12-18-field-station/":null;if(u){e.preventDefault();location.href=u;}});</script></div><!-- lyr:end -->
+<a class="skip" href="#main">Skip to the projects</a>
+<nav class="bar" aria-label="Sections"><ul><li><a href="#ularn"><span>0:</span>ularn</a></li><li><a href="#py-ularn"><span>1:</span>py-ularn</a></li><li><a href="#gaslog"><span>2:</span>gaslog</a></li><li><a href="#garminrace"><span>3:</span>garminrace</a></li><li><a href="#more"><span>4:</span>more</a></li><li class="sep"><a href="https://github.com/R0x7"><span>gh:</span>github</a></li><li><a href="/designs/2026-12-18-field-station/" data-layer-link="older"><span>^z:</span>past designs</a></li></ul></nav>
+<div class="wrap">
+<header class="win mast" aria-labelledby="top-h">
+<div class="tb" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span>r0x7@github: ~</div>
+<div class="body mast-grid"><div>
+<p class="cmd"><b>$</b> <kbd>whoami</kbd></p>
+<p class="who"><a href="https://github.com/R0x7">github.com/<b>R0x7</b></a></p>
+<p class="cmd"><b>$</b> <kbd>cat motd</kbd></p>
+<h1 id="top-h">Every project, piped straight to <em>stdout</em>.<span class="cursor" aria-hidden="true"></span></h1>
+<p class="lede">A shell session through R0x7's public projects: Android apps with APKs to install, a roguelike you can play in the browser or hand to an AI agent, and a GPS lap timer for Garmin watches. 21 public repositories, 4 printed in full below. Prefer to watch? <a href="/replays/">Watch agent replays</a> of AI agents playing py-ularn.</p>
+<p class="cmd"><b>$</b> <kbd>uname --platforms</kbd></p>
+<ul class="chips" aria-label="Platforms of the featured projects"><li>Android · Kotlin</li><li>Android · NDK</li><li>Garmin · Connect IQ</li><li>Web · WebAssembly</li><li>Python · MCP</li></ul>
+</div>
+<div><p class="cmd"><b>$</b> <kbd>ls ~/projects --featured</kbd></p><ol class="index"><li><a href="#ularn"><span>01</span>Ularn</a></li><li><a href="#py-ularn"><span>02</span>py-ularn</a></li><li><a href="#gaslog"><span>03</span>GasLog</a></li><li><a href="#garminrace"><span>04</span>GarminRace</a></li><li><a href="#more"><span>++</span>17 more projects</a></li></ol></div>
+</div>
+</header>
+<main id="main">
+<section class="win proj" id="ularn" aria-labelledby="ularn-h">
+<div class="tb" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span>~/projects/android-ularn</div>
+<div class="body"><div class="txt">
+<p class="cmd"><b>$</b> <kbd>cat android-ularn/README</kbd></p>
+<p class="kicker"># Android · NDK  /  Web · WebAssembly</p>
+<h2 id="ularn-h"><span class="n">01</span>Ularn</h2>
+<p>Julian Olds' 2004 roguelike, Ularn 1.6.3a, brought to modern devices without rewriting it. The original C game core runs almost unmodified: on Android through the NDK with a Kotlin UI, pinch-to-zoom map, save slots, and fully customizable on-screen controls; in the browser compiled to WebAssembly with a shared leaderboard.</p>
+<dl class="specs"><div><dt>Source</dt><dd>1.6.3a</dd></div><div><dt>Android</dt><dd>7.0+</dd></div><div><dt>Checkpoint</dt><dd>every 25 moves</dd></div></dl>
+<ul class="tags" aria-label="Tags"><li>C via NDK / JNI</li><li>Kotlin UI</li><li>Emscripten</li><li>TalkBack + text scaling</li><li>Bluetooth keyboard</li><li>GPL v2</li></ul>
+<div class="btns"><a class="btn primary" href="https://r0x7.github.io/ularn-wild/">Play in browser</a><a class="btn" href="https://github.com/R0x7/android-ularn/releases/latest/download/ularn.apk">Download APK</a><a class="btn" href="https://github.com/R0x7/android-ularn">View code</a></div>
+</div>
+<div class="media"><figure class="shot"><img src="/img/ularn-start.png" width="785" height="560" alt="Ularn Web start screen with name, character, Wild Edition and Dungeon Radio options"></figure><div class="pair"><figure class="shot"><img src="/img/ularn-class.jpg" width="800" height="600" alt="Ularn character class selection screen"></figure><figure class="shot"><img src="/img/ularn-map.png" width="800" height="600" alt="Ularn home level with the original tile graphics"></figure></div><p class="cap">Browser build, captured on the live site. The Android app renders the same tiles with on-screen controls.</p></div>
+</div></section><section class="win proj" id="py-ularn" aria-labelledby="py-ularn-h">
+<div class="tb" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span>~/projects/py-ularn</div>
+<div class="body"><div class="txt">
+<p class="cmd"><b>$</b> <kbd>cat py-ularn/README</kbd></p>
+<p class="kicker"># Python · MCP server</p>
+<h2 id="py-ularn-h"><span class="n">02</span>py-ularn</h2>
+<p>A function-by-function Python port of Ularn 1.6.3a that keeps the original formulas, messages and quirks. Play it in a terminal, or with <code>--web</code> in a browser using the original 32×32 sprite tiles. It also includes an MCP server so AI agents can play, with seeded games for replays, recorded runs and post-mortems.</p>
+<dl class="specs"><div><dt>Python</dt><dd>3.10+</dd></div><div><dt>Dependencies</dt><dd>none</dd></div><div><dt>MCP tools</dt><dd>30</dd></div></dl>
+<ul class="tags" aria-label="Tags"><li>Terminal + web</li><li>Sprite tiles</li><li>MCP over stdio</li><li>Seeded replays</li><li>Live spectator page</li></ul>
+<div class="btns"><a class="btn primary" href="/replays/">Watch agent replays</a><a class="btn" href="https://github.com/R0x7/py-ularn">View code</a></div>
+</div>
+<div class="media"><figure class="shot"><img src="/img/py-ularn-watch.png" width="932" height="536" alt="py-ularn spectator page: an agent on dungeon level 1 next to a hobgoblin and a throne, with the Agent thoughts log below" loading="lazy"></figure><div class="panel"><p><span class="pr" aria-hidden="true">$</span>claude mcp add pyularn -- python -m pyularn.mcp_server --watch 8765</p><p class="note">Game and skill tools an agent can call</p><ul><li>new_game</li><li>send_keys</li><li>move</li><li>get_screen</li><li>get_state</li><li>key_reference</li><li>end_game</li><li>explore</li><li>travel_to</li><li>pick_up</li><li>take_stairs</li><li>fight</li><li>flee</li><li>rest</li><li>buy</li><li>summarize_run</li><li>list_runs</li><li>get_run</li></ul></div><p class="cap">The MCP server's live spectator page while a client drives the <code>explore</code> tool on level 1. Same sprite tiles as <code>pyularn --web</code>.</p></div>
+</div></section><section class="win proj" id="gaslog" aria-labelledby="gaslog-h">
+<div class="tb" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span>~/projects/GasLog</div>
+<div class="body"><div class="txt">
+<p class="cmd"><b>$</b> <kbd>cat GasLog/README</kbd></p>
+<p class="kicker"># Android · Kotlin</p>
+<h2 id="gaslog-h"><span class="n">03</span>GasLog</h2>
+<p>Log a fill-up from photos of the pump and the dash: Gemini reads the numbers, you check them, and one tap adds a row to your Google Sheet, one tab per car. A live scan mode reads the numbers on the phone as you point the camera, with no upload. It also tracks mpg, cost per mile and maintenance, and queues fill-ups saved without signal.</p>
+<dl class="specs"><div><dt>Photos</dt><dd>pump + dash</dd></div><div><dt>MPG alert</dt><dd>15% drop</dd></div><div><dt>Sheet</dt><dd>one tab per car</dd></div></dl>
+<ul class="tags" aria-label="Tags"><li>Gemini</li><li>Google Sheets API</li><li>Live scan</li><li>Partial fills</li><li>Maintenance reminders</li><li>Offline queue</li><li>Widget + Quick Settings tile</li></ul>
+<div class="btns"><a class="btn primary" href="https://github.com/R0x7/GasLog/releases/latest/download/GasLog.apk">Download APK</a><a class="btn" href="https://github.com/R0x7/GasLog">View code</a></div>
+</div>
+<div class="media"><div class="panel"><p class="note">One fill-up, start to finish</p><p><span class="pr" aria-hidden="true">1</span>Snap the pump, Trip A and the odometer, in any order</p><p><span class="pr" aria-hidden="true">2</span>Gemini reads the numbers; the app checks the pump math, odometer and Trip A</p><p><span class="pr" aria-hidden="true">3</span>You confirm, and one tap adds a row to the car&#x27;s tab in your Google Sheet</p><p class="note">Columns written to the sheet</p><ul><li>A date</li><li>B odometer</li><li>C trip a</li><li>D place</li><li>E octane</li><li>F $/G</li><li>G gallons</li><li>H cost</li><li>I notes</li></ul></div><p class="cap">Summary from the README. Your own formula columns (mpg, cost per mile) are never overwritten, and are copied down when a new row has none.</p></div>
+</div></section><section class="win proj" id="garminrace" aria-labelledby="garminrace-h">
+<div class="tb" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span>~/projects/GarminRace</div>
+<div class="body"><div class="txt">
+<p class="cmd"><b>$</b> <kbd>cat GarminRace/README</kbd></p>
+<p class="kicker"># Garmin · Connect IQ · Monkey C</p>
+<h2 id="garminrace-h"><span class="n">04</span>GarminRace</h2>
+<p>A GPS lap timer for track days and motorsport on the Garmin Venu 2. Start/finish crossings are interpolated between GPS fixes so laps are timed to the hundredth, with a live delta against your record lap, split lines for sectors, and vibration and tone alerts. Sessions save to Garmin Connect as FIT activities with the GPS track, heart rate, and lap data.</p>
+<dl class="specs"><div><dt>Resolution</dt><dd>0.01 s</dd></div><div><dt>Line radius</dt><dd>25 m</dd></div><div><dt>Saved tracks</dt><dd>20</dd></div></dl>
+<ul class="tags" aria-label="Tags"><li>Circuit</li><li>Sprint</li><li>Drag</li><li>direction-aware lines</li><li>2 splits · 3 sectors</li><li>HR strap</li><li>FIT export</li></ul>
+<div class="btns"><a class="btn primary" href="https://github.com/R0x7/GarminRace">View code</a></div>
+</div>
+<div class="media"><figure class="shot watch"><img src="/img/garmin-screens.png" width="1288" height="892" alt="Six GarminRace watch screens: ready, armed, running lap, behind record, new best, and lap done" loading="lazy"></figure><figure class="shot watch"><img src="/img/garmin-lap-history.png" width="852" height="416" alt="GarminRace lap history screen" loading="lazy"></figure><p class="cap">Ready, armed, lap running, then the verdict: red when behind your record, green on a new best, yellow on a completed lap.</p></div>
+</div></section>
+<section class="win" id="more" aria-labelledby="more-h">
+<div class="tb" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span>~/projects</div>
+<div class="body">
+<p class="cmd"><b>$</b> <kbd>ls -la ~/projects --group</kbd></p>
+<h2 id="more-h">More projects</h2>
+<div class="grp"><h3>Android/</h3><ul class="ls"><li><h4><a href="https://github.com/R0x7/WhistleSong">WhistleSong</a><span class="plat">Android · Kotlin</span></h4><p>Whistle a melody and the app autotunes it, finds the key, then writes the rest of the song around it in one of six styles, with bass, chords and drums from a built-in synth. Runs on-device and offline, with no API keys.</p><div class="meta"><time>Updated Nov 2026</time><a href="https://github.com/R0x7/WhistleSong">Code</a><a href="https://github.com/R0x7/WhistleSong/releases/latest">APK</a></div></li><li><h4><a href="https://github.com/R0x7/wallpaper-changer">wallpaper-changer</a><span class="plat">Android · Kotlin</span></h4><p>Switches your wallpaper at set times of day. Each entry is an image, a start time and a target: home screen, lock screen or both, so the two screens can follow separate schedules. Needs Android 10 or newer.</p><div class="meta"><time>Updated Dec 2026</time><a href="https://github.com/R0x7/wallpaper-changer">Code</a></div></li><li><h4><a href="https://github.com/R0x7/HotFeed">HotFeed</a><span class="plat">Android · Kotlin</span></h4><p>Today&#x27;s hot news on AI, MCP servers, agent skills, new projects and hardware in one list, with an optional home-screen widget. Pulls from Hacker News, GitHub, Lobsters and Hugging Face daily papers, tags stories by topic and refreshes every 6 hours.</p><div class="meta"><time>Updated Dec 2026</time><a href="https://github.com/R0x7/HotFeed">Code</a></div></li><li><h4><a href="https://github.com/R0x7/lineageos-23.2-sabrina">lineageos-23.2-sabrina</a><span class="plat">Fork · Android TV ROM</span><span class="flag">Fork</span> </h4><p>An experimental LineageOS 23.2 (Android 16) port for the Chromecast with Google TV 4K, running on its Android 14 bootloader with a repaired 5.15 kernel. Holds the device tree, patches, pinned manifests and build guides; no ROM image, you build and sign it yourself. Tested on one device and needs sabrina-unlock-v2 to unlock the bootloader.</p><div class="meta"><time>Updated Nov 2026</time><a href="https://github.com/R0x7/lineageos-23.2-sabrina">Code</a></div></li><li><h4><a href="https://github.com/R0x7/sabrina-lineageos">sabrina-lineageos</a><span class="plat">Android TV · Shell</span></h4><p>Notes, scripts and patches from building LineageOS 23.2 (Android 16) for a Chromecast with Google TV 4K on top of the port above: a rebuilt kernel, enforcing SELinux, self-signed release keys, Lineage recovery and a custom home screen, SabrinaHome. Includes before/after speed benchmarks and a dated runbook. No images or keys; you rebuild it yourself.</p><div class="meta"><time>Updated Dec 2026</time><a href="https://github.com/R0x7/sabrina-lineageos">Code</a></div></li></ul></div><div class="grp"><h3>Web &amp; desktop/</h3><ul class="ls"><li><h4><a href="https://github.com/R0x7/WhistleIdentify">WhistleIdentify</a><span class="plat">Web · JavaScript</span></h4><p>Whistle a tune into the microphone and it tells you which song it is. Runs entirely in the browser with no server, and you can teach it new songs. Also wrapped as an Android app.</p><div class="meta"><time>Updated Nov 2026</time><a href="https://github.com/R0x7/WhistleIdentify">Code</a><a href="https://github.com/R0x7/WhistleIdentify/releases/download/android-latest/whistle-identify.apk">APK</a></div></li><li><h4><a href="https://github.com/R0x7/pihole-dashboard">pihole-dashboard</a><span class="plat">Windows · TypeScript</span></h4><p>A desktop widget for Pi-hole v6 that shows query graphs, top blocked domains and top clients, and stays on the desktop behind your other windows.</p><div class="meta"><time>Updated Dec 2026</time><a href="https://github.com/R0x7/pihole-dashboard">Code</a></div></li><li><h4><a href="https://github.com/R0x7/garminactivitylocation">garminactivitylocation</a><span class="plat">Python · CLI</span></h4><p>Downloads your Garmin Connect activities and groups them by where they started, sorted by count or distance. Can find the activities closest to a place and export a CSV and a clustered map. Also reads a Garmin data export without logging in.</p><div class="meta"><time>Updated Nov 2026</time><a href="https://github.com/R0x7/garminactivitylocation">Code</a></div></li><li><h4><a href="https://github.com/R0x7/elkhorn-map-web">elkhorn-map-web</a><span class="plat">Web · Flutter</span></h4><p>The Elkhorn property map as a web app. The repo holds only the built Flutter web files, which are published on GitHub Pages.</p><div class="meta"><time>Updated Dec 2026</time><a href="https://github.com/R0x7/elkhorn-map-web">Code</a><a href="https://r0x7.github.io/elkhorn-map-web/">Pages</a></div></li></ul></div><div class="grp"><h3>More Ularn/</h3><ul class="ls"><li><h4><a href="https://github.com/R0x7/ularn-wild">ularn-wild</a><span class="plat">Android · Web · C</span></h4><p>Experimental &quot;Wild Edition&quot; of the Android Ularn port with off-the-wall extras such as a chiptune radio, monster trading cards, pets, fishing and a Polaroid camera. Installs beside the normal app, and every feature can be switched off.</p><div class="meta"><time>Updated Dec 2026</time><a href="https://github.com/R0x7/ularn-wild">Code</a><a href="https://r0x7.github.io/ularn-wild/">Play in browser</a><a href="https://github.com/R0x7/ularn-wild/releases/download/wild-latest/ularn-wild.apk">APK</a></div></li><li><h4><a href="https://github.com/R0x7/ularn-1.6.3a">ularn-1.6.3a</a><span class="plat">C</span></h4><p>The untouched upstream source, kept as the base for the ports above.</p><div class="meta"><time>Updated Nov 2026</time><a href="https://github.com/R0x7/ularn-1.6.3a">Code</a></div></li></ul></div><div class="grp"><h3>Hardware/</h3><ul class="ls"><li><h4><a href="https://github.com/R0x7/rgb-matrix">rgb-matrix</a><span class="plat">C++</span></h4><p>Three chained 64x64 HUB75 panels on a Raspberry Pi 3B+, arranged as a cube corner. Rotates through ambient, clock, PC-stats and audio-visualizer scenes, with a Windows sender and remote control.</p><div class="meta"><time>Updated Dec 2026</time><a href="https://github.com/R0x7/rgb-matrix">Code</a></div></li><li><h4><a href="https://github.com/R0x7/turbo-miata">turbo-miata</a><span class="plat">Car · MegaSquirt</span></h4><p>A 1994 Miata turbo build tuned with Claude&#x27;s help: each session a TunerStudio datalog comes in from the car, Claude reads it and writes a tune file with one change. Holds the build sheet, ECU wiring notes, every tune file, session notes, datalogs and a change log of what each fault turned out to be.</p><div class="meta"><time>Updated Dec 2026</time><a href="https://github.com/R0x7/turbo-miata">Code</a></div></li></ul></div><div class="grp"><h3>3D-printing forks/</h3><ul class="ls"><li><h4><a href="https://github.com/R0x7/OrcaSlicer-bambulab">OrcaSlicer-bambulab</a><span class="plat">Fork</span><span class="flag">Fork</span> </h4><p>OrcaSlicer with BambuNetwork support restored for Bambu Lab printers, so internet access and printing work as before.</p><div class="meta"><time>Updated Apr 2026</time><a href="https://github.com/R0x7/OrcaSlicer-bambulab">Code</a></div></li><li><h4><a href="https://github.com/R0x7/Configurations">Configurations</a><span class="plat">Fork</span><span class="flag">Fork</span> <span class="flag">Archived</span> </h4><p>Marlin firmware configurations.</p><div class="meta"><time>Updated Nov 2022</time><a href="https://github.com/R0x7/Configurations">Code</a></div></li></ul></div><div class="grp"><h3>RuneLite forks/</h3><ul class="ls"><li><h4><a href="https://github.com/R0x7/BH-Pages">BH-Pages</a><span class="plat">Fork · RuneLite plugin</span><span class="flag">Fork</span> </h4><p>A RuneLite plugin for Bounty Hunter that opens when a target is assigned and shows their combat, total and skill levels and Bounty Hunter and Last Man Standing kill counts, with a notepad for each opponent and a session history of targets.</p><div class="meta"><time>Updated Dec 2026</time><a href="https://github.com/R0x7/BH-Pages">Code</a></div></li><li><h4><a href="https://github.com/R0x7/runelite">runelite</a><span class="plat">Fork · Java</span><span class="flag">Fork</span> </h4><p>A fork of RuneLite, the free, open source Old School RuneScape client with a plugin API and cache tools.</p><div class="meta"><time>Updated Dec 2026</time><a href="https://github.com/R0x7/runelite">Code</a><a href="https://runelite.net">Homepage</a></div></li></ul></div>
+<p class="all"><a class="btn" href="https://github.com/R0x7?tab=repositories">See all repositories</a></p>
+</div></section>
+</main>
+<footer>
+<p class="cmd"><b>$</b> <kbd>exit</kbd></p>
+<p><a href="https://github.com/R0x7">github.com/R0x7</a> · <a href="/replays/">Watch agent replays</a> · <a href="/designs/2026-12-18-field-station/" data-layer-link="older">Past designs</a> · <a href="/designs/" data-layer-link="all">All layers</a></p>
+<p>Today's design: <b>Phosphor Shell</b> · <a href="/designs/">the site redesigns itself daily</a></p>
+</footer>
+</div>
+</body>
+</html>

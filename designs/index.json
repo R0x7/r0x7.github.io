@@ -1,5 +1,15 @@
 [
   {
+    "slug": "2026-12-19-phosphor-shell",
+    "date": "2026-12-19",
+    "name": "Phosphor Shell",
+    "layout": "terminal / command-line page",
+    "theme": "Amber phosphor on near-black with scanlines, cream line-printer paper by day; VT323 + JetBrains Mono",
+    "headline": "Every project, piped straight to stdout.",
+    "commit": "8c91488",
+    "thumb": "thumbs/2026-12-19-phosphor-shell.webp"
+  },
+  {
     "slug": "2026-12-18-field-station",
     "date": "2026-12-18",
     "name": "Field Station",
