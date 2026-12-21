@@ -1,5 +1,15 @@
 [
   {
+    "slug": "2026-12-20-plakat",
+    "date": "2026-12-20",
+    "name": "Plakat",
+    "layout": "Swiss / brutalist poster grid",
+    "theme": "International-style poster: signal red and black on white stock, inverted at night; Inter Tight + DM Mono on a strict 12-column grid",
+    "headline": "Twenty-one projects. No decoration.",
+    "commit": "114ff51",
+    "thumb": "thumbs/2026-12-20-plakat.webp"
+  },
+  {
     "slug": "2026-12-19-phosphor-shell",
     "date": "2026-12-19",
     "name": "Phosphor Shell",
