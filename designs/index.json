@@ -1,5 +1,15 @@
 [
   {
+    "slug": "2026-12-21-ube-bento",
+    "date": "2026-12-21",
+    "name": "Ube Bento",
+    "layout": "bento grid",
+    "theme": "Lacquered lunch box of rounded tiles: ube violet on lavender, aubergine at night; Bricolage Grotesque + Figtree + Spline Sans Mono",
+    "headline": "Twenty-one projects, packed in neat little boxes.",
+    "commit": "8435c3e",
+    "thumb": "thumbs/2026-12-21-ube-bento.webp"
+  },
+  {
     "slug": "2026-12-20-plakat",
     "date": "2026-12-20",
     "name": "Plakat",
