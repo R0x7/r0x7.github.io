@@ -1,5 +1,15 @@
 [
   {
+    "slug": "2026-12-24-floor-plan",
+    "date": "2026-12-24",
+    "name": "Floor Plan",
+    "layout": "architectural floor plan",
+    "theme": "Drafting-table floor plan: white rooms and navy walls on cobalt grid paper, pale walls on midnight blue at night; Allerta Stencil + Barlow + Overpass Mono",
+    "headline": "Every project under one roof.",
+    "commit": "24f62ca",
+    "thumb": "thumbs/2026-12-24-floor-plan.webp"
+  },
+  {
     "slug": "2026-12-23-slide-night",
     "date": "2026-12-23",
     "name": "Slide Night",
