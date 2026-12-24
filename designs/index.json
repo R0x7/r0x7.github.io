@@ -1,5 +1,15 @@
 [
   {
+    "slug": "2026-12-23-slide-night",
+    "date": "2026-12-23",
+    "name": "Slide Night",
+    "layout": "horizontal scroll-snap carousel",
+    "theme": "Seventies living-room slide show: white card mounts on avocado chartreuse, dark olive with the lamp off; Caprasimo + Hanken Grotesk + Courier Prime",
+    "headline": "Dim the lights. Next slide, please.",
+    "commit": "79c3eb7",
+    "thumb": "thumbs/2026-12-23-slide-night.webp"
+  },
+  {
     "slug": "2026-12-22-sea-chart",
     "date": "2026-12-22",
     "name": "Sea Chart",
