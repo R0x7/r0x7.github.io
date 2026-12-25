@@ -1,13 +1,14 @@
 [
   {
-    "slug": "2026-12-24-floor-plan",
+    "slug": "2026-12-24-first-light",
     "date": "2026-12-24",
-    "name": "Floor Plan",
-    "layout": "architectural floor plan",
-    "theme": "Drafting-table floor plan: white rooms and navy walls on cobalt grid paper, pale walls on midnight blue at night; Allerta Stencil + Barlow + Overpass Mono",
-    "headline": "Every project under one roof.",
-    "commit": "24f62ca",
-    "thumb": "thumbs/2026-12-24-floor-plan.webp"
+    "name": "First Light",
+    "layout": "timeline with a running line rail",
+    "theme": "Ruling-pen light: stepped printer's inks and ruled hairlines on pale stock, near-black at night; Archivo condensed capitals + Noto Sans JP + M PLUS 1 Code",
+    "headline": "Every line of light is a project.",
+    "commit": "cda2f01",
+    "thumb": "thumbs/2026-12-24-first-light.webp",
+    "guide": "line-and-spectrum"
   },
   {
     "slug": "2026-12-23-slide-night",

@@ -424,12 +424,16 @@
       "platform": "Android · Kotlin",
       "fork": false,
       "archived": false,
-      "description": "Switches your wallpaper at set times of day. Each entry is an image, a start time and a target: home screen, lock screen or both, so the two screens can follow separate schedules. Needs Android 10 or newer.",
+      "description": "Switches your wallpaper at set times of day. Each entry is an image, a start and end time, and a target: home screen, lock screen or both, so the two screens can follow separate schedules. Needs Android 10 or newer.",
       "updated": "Dec 2026",
       "links": [
         {
           "label": "Code",
           "href": "https://github.com/R0x7/wallpaper-changer"
+        },
+        {
+          "label": "APK",
+          "href": "https://github.com/R0x7/wallpaper-changer/releases/latest/download/WallpaperChanger.apk"
         }
       ]
     },
