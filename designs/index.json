@@ -1,5 +1,16 @@
 [
   {
+    "slug": "2026-12-25-quadrille",
+    "date": "2026-12-25",
+    "name": "Quadrille",
+    "layout": "visible-grid split screen",
+    "theme": "Exhibition-poster grid drawn on the page: one black ink on pale white, white on black at night, light grotesk titles cut by the lines; Geist + Geist Mono",
+    "headline": "Nothing here is off the grid.",
+    "commit": "d173cd0",
+    "thumb": "thumbs/2026-12-25-quadrille.webp",
+    "guide": "swiss-visible-grid"
+  },
+  {
     "slug": "2026-12-24-first-light",
     "date": "2026-12-24",
     "name": "First Light",
